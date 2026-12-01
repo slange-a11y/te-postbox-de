@@ -40,13 +40,13 @@
   .has-art .ha-layer{transform:none!important}
 }
 
-/* Inhaltsbilder: randlos, Bildraender laufen weich in die Seite aus (kein Kasten, kein Rahmen).
-   Gilt auf allen Seiten, ueberschreibt die alten .pic-Regeln in den Seiten. */
-.pic{max-width:900px;margin:1.5rem auto 0;
-  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);
-  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+/* Inhaltsbilder: freigestellte Illustrationen (transparenter Hintergrund), stehen direkt auf der Seite.
+   Kein Kasten, kein Rahmen, kein Verlauf. Ueberschreibt die alten .pic-Regeln in den Seiten. */
+.pic{max-width:960px;margin:2rem auto 0}
 .pic img{width:100%;height:auto;display:block;border:0;border-radius:0;background:none}
-.pic-story{max-width:1000px;margin:2.5rem auto 0}
+.pic-story{max-width:900px;margin:3rem auto 0}
+/* Vollflaechige Szene (Ueber uns): klare abgerundete Kanten */
+.pic-scene img{border-radius:20px}
 
 /* Abschnittskopf neben dem Bild (ab 1200px): Ueberschrift und Einleitung links, Bild rechts.
    Darunter (Tablet, Handy): Bild unter dem Text. */
@@ -55,20 +55,18 @@
 .intro-split + .werte-grid,.intro-split + .feat-grid,.intro-split + .anim-card{margin-top:1rem}
 .intro-split + .hero-ctas{margin-top:1.75rem}
 @media (min-width:1200px){
-  .intro-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem;align-items:center;margin-right:-2rem}
-  .intro-split .pic{margin:0;max-width:none;
-    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);
-    mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+  .intro-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem;align-items:center}
+  .intro-split .pic{margin:0;max-width:none}
   .intro-text .sec-h{font-size:clamp(1.75rem,2.4vw,2.15rem)}
   .intro-text .fa-lead,.intro-text .sec-sub{margin-bottom:0;max-width:none}
-  .intro-split + .werte-grid,.intro-split + .feat-grid,.intro-split + .anim-card{margin-top:1.5rem}
+  .intro-split + .werte-grid,.intro-split + .feat-grid,.intro-split + .anim-card{margin-top:2.5rem}
 }
 
 /* Lebendiger beim Scrollen (hero.js setzt html.px): nur Desktop, nicht bei "Bewegung reduzieren".
    1. Inhaltsbilder bewegen sich leicht (Parallax)
    2. Abschnitte, Karten und Bilder blenden sanft ein */
 @media (min-width:1001px) and (prefers-reduced-motion:no-preference){
-  .px .pic img{transform:translate3d(0,var(--py,0px),0) scale(1.05);will-change:transform}
+  .px .pic img{transform:translate3d(0,var(--py,0px),0);will-change:transform}
   .px .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);transition-delay:var(--rd,0s)}
   .px .rv.in{opacity:1;transform:none}
 }
