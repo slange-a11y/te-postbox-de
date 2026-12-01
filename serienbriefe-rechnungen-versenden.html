@@ -675,6 +675,7 @@ p,li,dd,td,.hero-sub,.sec-sub,.fa-lead,.faq-answer,.glance span,.topics span,.tl
 .fa-faq summary::after{float:none;position:absolute;right:0;top:0}
 a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </style>
+<link rel="stylesheet" href="/hero.css">
 </head>
 <body>
 
@@ -754,7 +755,8 @@ a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </div>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero has-art">
+<div class="hero-art" aria-hidden="true"><div class="ha-layer"><img src="img/hero/hero-serienbriefe-1536.webp" srcset="img/hero/hero-serienbriefe-900.webp 900w, img/hero/hero-serienbriefe-1536.webp 1536w" sizes="(max-width:1000px) 100vw, 1536px" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></div></div>
   <div class="hero-inner">
     <h1>Serienbriefe und Rechnungen,<br><em>in einem Rutsch verschickt.</em></h1>
     <p class="hero-sub">Rechnungen, Mahnungen, Kundenanschreiben: Sie übergeben eine Datei mit vielen Briefen. Die epostbox trennt sie nach Empfänger, druckt, kuvertiert und bringt alles zur Post. Falzen und Eintüten im Büro fällt weg.</p>
@@ -1256,5 +1258,6 @@ function submitNachricht(e) {
   });
 })();
 </script>
+<script src="/hero.js" defer></script>
 </body>
 </html>

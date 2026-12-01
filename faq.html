@@ -880,6 +880,7 @@ p,li,dd,td,.hero-sub,.sec-sub,.fa-lead,.faq-answer,.glance span,.topics span,.tl
 .fa-faq summary::after{float:none;position:absolute;right:0;top:0}
 a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </style>
+<link rel="stylesheet" href="/hero.css">
 </head>
 <body>
 
@@ -959,7 +960,8 @@ a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </div>
 
 <!-- FAQ HERO -->
-<header class="faq-hero">
+<header class="faq-hero has-art">
+<div class="hero-art" aria-hidden="true"><div class="ha-layer"><img src="img/hero/hero-faq-1536.webp" srcset="img/hero/hero-faq-900.webp 900w, img/hero/hero-faq-1536.webp 1536w" sizes="(max-width:1000px) 100vw, 1536px" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></div></div>
   <div class="faq-hero-in">
     <h1>Alles, was Sie zur epostbox wissen müssen</h1>
     <p>Hier finden Sie verständliche Antworten rund um Hybridpost, digitalen Versand, Datensicherheit, Kosten und die Zustellung über die Deutsche Post. Stand: November 2026.</p>
@@ -1590,5 +1592,6 @@ a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 })();
 </script>
+<script src="/hero.js" defer></script>
 </body>
 </html>

@@ -483,6 +483,7 @@ p,li,dd,td,.hero-sub,.sec-sub,.fa-lead,.faq-answer,.glance span,.topics span,.tl
 .fa-faq summary::after{float:none;position:absolute;right:0;top:0}
 a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </style>
+<link rel="stylesheet" href="/hero.css">
 </head>
 <body>
 
@@ -562,7 +563,8 @@ a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </div>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero has-art">
+<div class="hero-art" aria-hidden="true"><div class="ha-layer"><img src="img/hero/hero-ueber-uns-1536.webp" srcset="img/hero/hero-ueber-uns-900.webp 900w, img/hero/hero-ueber-uns-1536.webp 1536w" sizes="(max-width:1000px) 100vw, 1536px" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></div></div>
   <div class="hero-inner">
     <h1>Ihr <span style="white-space:nowrap">epostbox-Partner</span><br><em>aus Viernheim.</em></h1>
     <p class="hero-sub">Wir sind TE Printline GmbH – ein eingespieltes Team aus Viernheim, das Unternehmen dabei hilft, ihren Postausgang effizienter, digitaler und kostengünstiger zu gestalten.</p>
@@ -1020,5 +1022,6 @@ function submitNachricht(e) {
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 })();
 </script>
+<script src="/hero.js" defer></script>
 </body>
 </html>

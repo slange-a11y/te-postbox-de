@@ -675,6 +675,7 @@ p,li,dd,td,.hero-sub,.sec-sub,.fa-lead,.faq-answer,.glance span,.topics span,.tl
 .fa-faq summary::after{float:none;position:absolute;right:0;top:0}
 a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </style>
+<link rel="stylesheet" href="/hero.css">
 </head>
 <body>
 
@@ -754,7 +755,8 @@ a.btn-primary,a.btn-ghost-fa,.btn-primary,.btn-ghost-fa{text-wrap:balance}
 </div>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero has-art">
+<div class="hero-art" aria-hidden="true"><div class="ha-layer"><img src="img/hero/hero-kommunen-1536.webp" srcset="img/hero/hero-kommunen-900.webp 900w, img/hero/hero-kommunen-1536.webp 1536w" sizes="(max-width:1000px) 100vw, 1536px" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></div></div>
   <div class="hero-inner">
     <h1>Bescheide versenden,<br><em>direkt aus der Verwaltung.</em></h1>
     <p class="hero-sub">Steuer- und Gebührenbescheide, Bußgeldbescheide, Bürgerbriefe: Mit der epostbox gehen Schreiben der Verwaltung vom Arbeitsplatz zur Deutschen Post. Postzustellungsaufträge eingeschlossen.</p>
@@ -1267,5 +1269,6 @@ function submitNachricht(e) {
   });
 })();
 </script>
+<script src="/hero.js" defer></script>
 </body>
 </html>
