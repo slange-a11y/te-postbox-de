@@ -47,7 +47,22 @@
   mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
 .pic img{width:100%;height:auto;display:block;border:0;border-radius:0;background:none}
 .pic-story{max-width:1000px;margin:2.5rem auto 0}
-.pic + .werte-grid,.pic + .feat-grid,.pic + .anim-card,.pic + .hero-ctas{margin-top:.5rem}
+
+/* Abschnittskopf neben dem Bild (ab 1200px): Ueberschrift und Einleitung links, Bild rechts.
+   Darunter (Tablet, Handy): Bild unter dem Text. */
+.intro-text .fa-lead,.intro-text .sec-sub{text-wrap:pretty}
+.intro-split .pic{max-width:900px}
+.intro-split + .werte-grid,.intro-split + .feat-grid,.intro-split + .anim-card{margin-top:1rem}
+.intro-split + .hero-ctas{margin-top:1.75rem}
+@media (min-width:1200px){
+  .intro-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem;align-items:center;margin-right:-2rem}
+  .intro-split .pic{margin:0;max-width:none;
+    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);
+    mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+  .intro-text .sec-h{font-size:clamp(1.75rem,2.4vw,2.15rem)}
+  .intro-text .fa-lead,.intro-text .sec-sub{margin-bottom:0;max-width:none}
+  .intro-split + .werte-grid,.intro-split + .feat-grid,.intro-split + .anim-card{margin-top:1.5rem}
+}
 
 /* Lebendiger beim Scrollen (hero.js setzt html.px): nur Desktop, nicht bei "Bewegung reduzieren".
    1. Inhaltsbilder bewegen sich leicht (Parallax)
