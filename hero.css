@@ -45,8 +45,6 @@
 .pic{max-width:960px;margin:2rem auto 0}
 .pic img{width:100%;height:auto;display:block;border:0;border-radius:0;background:none}
 .pic-story{max-width:900px;margin:3rem auto 0}
-/* Vollflaechige Szene (Ueber uns): klare abgerundete Kanten */
-.pic-scene img{border-radius:20px}
 
 /* Abschnittskopf neben dem Bild (ab 1200px): Ueberschrift und Einleitung links, Bild rechts.
    Darunter (Tablet, Handy): Bild unter dem Text. */
