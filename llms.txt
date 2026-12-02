@@ -10,7 +10,7 @@
 - Druck, Kuvertierung, Material und Porto sind im Preis pro Brief enthalten. Abrechnung per Rechnung statt Portovorkasse.
 - Einschreiben und Sendungsstatus sind möglich.
 - Datenverarbeitung in Deutschland, DSGVO-konform, ISO 27001 zertifiziert.
-- Optional: Labelprinter für Internetmarken und DHL-Versandlabel, 4,90 € im Monat zzgl. MwSt.
+- Optional: Labelprinter für Internetmarken und DHL-Versandlabel, 5,90 € im Monat zzgl. MwSt.
 - Über TE Printline als Partner: persönliche Einrichtung, fester Ansprechpartner und für größere Versandmengen individuelle Konditionen.
 
 ## Seiten
