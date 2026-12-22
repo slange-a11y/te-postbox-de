@@ -1,16 +1,18 @@
-/* Weihnachtsgruß auf der Startseite: Weihnachtsmann mit Schnee.
+/* Weihnachten auf der Webseite: Schnee am Mauszeiger auf allen Seiten, dazu der Weihnachtsgruß
+   (Weihnachtsmann mit Schnee) nur dort, wo das script-Tag data-gruss trägt (Startseite).
    Läuft nur im Zeitraum VON bis BIS und schaltet sich danach selbst ab.
    Desktop (ab 1001px): Fenster in der Mitte. Handy und Tablet: kleine Karte am unteren Rand,
    die Seite bleibt bedienbar (Google-Vorgabe zu störenden Einblendungen).
    Speichert nichts im Browser: erscheint beim Aufruf von außen, nicht beim Klicken innerhalb der Seite. */
 (function(){
+  var gruss=document.currentScript.hasAttribute('data-gruss');
   var VON=new Date('2026-12-22T00:00:00+01:00');
   var BIS=new Date('2027-01-01T00:00:00+01:00');
   var jetzt=new Date();
   if(jetzt<VON||jetzt>=BIS)return;
   var ruhig=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  /* Schneeflocken rieseln vom Mauszeiger: auf der ganzen Startseite, nur mit Maus.
+  /* Schneeflocken rieseln vom Mauszeiger: auf allen Seiten, nur mit Maus.
      Der Zeiger selbst bleibt normal, Klicks gehen durch. Gezeichnet wird nur, solange Flocken unterwegs sind. */
   var spur=null;
   function mausSchnee(){
@@ -55,6 +57,7 @@
   }
   if(!ruhig&&window.matchMedia('(hover:hover) and (pointer:fine)').matches)spur=mausSchnee();
 
+  if(!gruss)return;
   if(document.referrer.indexOf(location.origin+'/')===0)return;
   var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   if(nav&&nav.type==='back_forward')return;
