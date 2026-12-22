@@ -8,12 +8,57 @@
   var BIS=new Date('2027-01-01T00:00:00+01:00');
   var jetzt=new Date();
   if(jetzt<VON||jetzt>=BIS)return;
+  var ruhig=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Schneeflocken rieseln vom Mauszeiger: auf der ganzen Startseite, nur mit Maus.
+     Der Zeiger selbst bleibt normal, Klicks gehen durch. Gezeichnet wird nur, solange Flocken unterwegs sind. */
+  var spur=null;
+  function mausSchnee(){
+    var cv=document.createElement('canvas'),c=cv.getContext('2d'),flocken=[],laeuft=false,vorher,lx,ly;
+    cv.setAttribute('aria-hidden','true');
+    cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:1000;pointer-events:none';
+    document.body.appendChild(cv);
+    function masse(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,0,0)}
+    masse();window.addEventListener('resize',masse);
+    function malen(zeit){
+      var dt=Math.min((zeit-vorher)/1000,.05);vorher=zeit;
+      c.clearRect(0,0,innerWidth,innerHeight);
+      c.strokeStyle=c.fillStyle='#86aed8';c.lineCap='round';
+      flocken=flocken.filter(function(f){return (f.t+=dt)<f.d});
+      flocken.forEach(function(f){
+        f.y+=f.v*dt;f.x+=f.w*dt+Math.sin(f.t*3+f.p)*.35;
+        c.globalAlpha=Math.min(1,(1-f.t/f.d)*1.6);
+        c.save();c.translate(f.x,f.y);c.rotate(f.p+f.t*f.w*.06);c.beginPath();
+        if(f.r<3.4){c.arc(0,0,f.r*.6,0,6.29);c.fill()}
+        else{
+          c.lineWidth=1.3;
+          for(var i=0;i<6;i++){
+            c.moveTo(0,0);c.lineTo(0,-f.r);
+            c.moveTo(-f.r*.28,-f.r*.88);c.lineTo(0,-f.r*.58);c.lineTo(f.r*.28,-f.r*.88);
+            c.rotate(Math.PI/3);
+          }
+          c.stroke();
+        }
+        c.restore();
+      });
+      if(flocken.length)requestAnimationFrame(malen);else{laeuft=false;c.clearRect(0,0,innerWidth,innerHeight)}
+    }
+    document.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      if(lx!==undefined&&Math.hypot(e.clientX-lx,e.clientY-ly)<20)return;
+      lx=e.clientX;ly=e.clientY;
+      if(flocken.length>=70)return;
+      for(var i=0;i<2;i++)flocken.push({x:lx+4+Math.random()*16-8,y:ly+10+Math.random()*10,r:2.4+Math.random()*5.2,v:38+Math.random()*50,w:Math.random()*30-15,p:Math.random()*6.28,t:0,d:1.1+Math.random()*.9});
+      if(!laeuft){laeuft=true;vorher=performance.now();requestAnimationFrame(malen)}
+    },{passive:true});
+    return cv;
+  }
+  if(!ruhig&&window.matchMedia('(hover:hover) and (pointer:fine)').matches)spur=mausSchnee();
+
   if(document.referrer.indexOf(location.origin+'/')===0)return;
   var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   if(nav&&nav.type==='back_forward')return;
   if(!window.HTMLDialogElement)return;
-
-  var ruhig=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   var css=`
 .xm{position:fixed;border:0;padding:0;background:none;color:var(--text);font-family:var(--font);overflow:hidden}
@@ -165,6 +210,8 @@
       '<p class="xm-p">und einen guten&nbsp;Start ins&nbsp;neue&nbsp;Jahr'+(gross?'<br>':' ')+'wünscht Ihnen&nbsp;TE&nbsp;Printline.</p>'+
       '<button type="button" class="xm-ok">Weiter zur Seite</button></div></div>';
     document.body.appendChild(d);
+    /* das große Fenster liegt über allem, deshalb wandert die Mausspur solange hinein */
+    if(gross&&spur)d.appendChild(spur);
     if(gross)d.showModal();
     else{var fokus=document.activeElement;d.show();if(fokus&&fokus.focus)fokus.focus({preventScroll:true});if(d.contains(document.activeElement))document.activeElement.blur()}
     var stopps=[schnee(d.querySelector('.xm-scene canvas'),gross?45:22,gross?1:.8)];
@@ -172,7 +219,7 @@
     d.addEventListener('click',function(e){
       if(e.target===d||e.target.closest('.xm-x,.xm-ok'))d.close();
     });
-    d.addEventListener('close',function(){stopps.forEach(function(f){f()});d.remove();st.remove()});
+    d.addEventListener('close',function(){if(spur)document.body.appendChild(spur);stopps.forEach(function(f){f()});d.remove();st.remove()});
   }
 
   /* erst nach dem vollständigen Laden, damit die Seite nicht langsamer wird */
